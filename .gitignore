@@ -1,0 +1,25 @@
+# Локальные настройки и ключи
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+
+# Зависимости, сборка и отчёты
+node_modules/
+dist/
+coverage/
+*.log
+.cache/
+.impeccable/
+playwright-report/
+test-results/
+
+# Рабочие файлы редакторов и ОС
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini
+.DS_Store
