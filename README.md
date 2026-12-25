@@ -4,7 +4,9 @@
 
 ## Визуальный концепт
 
-[Сравнение «Прилива» и «Полдня»](concepts/research-v3/README.md) · [Локальный просмотр маршрутов](concepts/research-v3/index.html)
+[Вся карта с базой игрока внизу](concepts/full-map-v4/plan.png) · [Сравнить планы и включить сетку](concepts/full-map-v4/index.html) · [Разбор](concepts/full-map-v4/README.md)
+
+[Архив цветовых эскизов](concepts/research-v3/README.md)
 
 [Референсы и разбор](docs/references.md) · [Схема «Три переправы»](concepts/crossings.png) · [Векторная версия](concepts/crossings.svg)
 
@@ -32,6 +34,7 @@ flowchart LR
 
 - [Правила дуэли](docs/battle.md)
 - [Первая проверка боевой логики без интерфейса](docs/duel-checks.md)
+- [Архитектура ядра и запуск тестов](docs/architecture.md)
 - [Пять бойцов](docs/cards.md)
 - [Решения и отложенные механики](docs/decisions.md)
 - [Экономика после первого теста](docs/economy.md)

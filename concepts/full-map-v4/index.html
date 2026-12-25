@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Гильдии разлома · Общий план</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100vh;background:#0b141a;font:18px 'Segoe UI',sans-serif;color:#fff4da}
+main{width:1856px;height:1024px;position:absolute;overflow:hidden;background:#0b1920;isolation:isolate}
+main:before{content:'';position:absolute;inset:-40px;background:center/cover url(field.png);filter:blur(16px) brightness(.42)}
+#map{position:absolute;inset:0 160px;background:center/contain url(field.png);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+main:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1}
+#shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#06151deb 0%,#06151db0 9%,transparent 20%,transparent 80%,#06151db0 91%,#06151deb),linear-gradient(#1214253d,transparent 11%,transparent 86%,#06151d70)}
+svg{overflow:visible}#scene{position:absolute;left:160px;top:0;width:1536px;height:1024px}
+button{color:inherit;font:inherit;border:0;background:none;cursor:pointer;text-align:left;padding:0}
+button:hover,button:focus-visible{color:#8dffea;outline:1px solid #fff9;outline-offset:5px}
+h1,h2,p{margin:0;font-weight:400}h1,h2{font-family:Georgia,serif;font-size:34px}small,.label{font:bold 14px 'Segoe UI';letter-spacing:2.5px;text-transform:uppercase}
+#round{position:absolute;left:34px;top:34px}#round h1{margin-top:7px}#round small{color:#fcd89f}
+#controls{position:absolute;right:36px;top:38px;display:grid;gap:12px;justify-items:end}
+#controls button{font-weight:600;display:flex;align-items:center;gap:12px;font-size:17px}
+#controls i{font-style:normal;color:#a8e9dc;font-size:27px}
+aside{position:absolute;bottom:32px;width:253px}#hand{left:32px}#plan{right:32px;width:270px}
+aside:before,#controls:before,#round:before{content:'';position:absolute;inset:-36px -42px;background:#07141ef5;filter:blur(28px);z-index:-1}
+aside,#controls,#round{isolation:isolate}
+#hand .label{margin-bottom:16px;color:#c3d1c9}
+.reserve,.tactic,.step{display:flex;align-items:center;gap:13px;font-weight:600}
+.reserve{margin:8px 0}.reserve b,.tactic b,.step b{margin-left:auto;color:#93f3ea}
+#tactics{margin:30px 0 16px}
+.tactic{padding:10px 12px 10px 8px;background:linear-gradient(100deg,#145554,#12363c 75%,#132930);border-left:3px solid #80f4cb;margin-bottom:12px}
+.scroll{display:flex;align-items:center;gap:12px;color:#ffdfae;font-size:16px}
+#plan h2{margin:9px 0 18px;font-size:32px}
+#plan .label{color:#adcdc9}
+.step{font-size:18px;padding:12px 0;border-top:1px solid #c0e0d54d}
+.step i{display:grid;place-items:center;border:1px solid #fff8cc;border-radius:50%;width:30px;height:30px;font:700 17px Georgia}
+#reserve{font-size:16px;color:#aaf3e4;margin-top:8px;height:26px}
+#mana{margin:16px 0;display:flex;align-items:center;justify-content:space-between;font-size:17px}
+#mana strong{font:30px Georgia;color:#b1fff4}#mana em{font-size:20px;font-style:normal;color:#bccac7}
+#ready{background:#a2f5df;color:#092526;text-align:center;padding:15px 0;font-weight:700;font-size:21px;clip-path:polygon(5% 0,100% 0,100% 76%,95% 100%,0 100%,0 24%)}
+#bare{position:absolute;top:22px;right:30px;padding:12px 18px;background:#07141edb}
+.clean #hand,.clean #plan,.clean #round,.clean #controls,.clean #scene,.clean #shade,main:not(.clean) #bare{display:none}
+.clean #map{mask-image:none}
+</style>
+<main>
+<div id="map"></div><div id="shade"></div>
+<svg id="scene" viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg" aria-label="Поле дуэли. Твои бойцы у синей базы внизу, противник на другом берегу у красной базы."></svg>
+<header id="round"><small>Раунд 04</small><h1>Твой план</h1></header>
+<nav id="controls"><button id="switch"><i>⇄</i><span>Показать фланг</span></button><button id="grid"><i>⬡</i><span>Вся сетка</span></button><button id="hide"><i>◌</i>Только пейзаж</button></nav>
+<button id="bare">Вернуть план</button>
+<aside id="hand"><div class="label">Резерв</div>
+<div class="reserve"><svg width="40" height="44" viewBox="0 0 40 44"><path fill="#e1c8ff" d="M20 0L28 17L20 12L12 17ZM4 8L10 30L20 40L30 30L36 8L24 25L20 19L16 25Z"/></svg>Жрица <b>2</b></div>
+<div class="reserve"><svg width="40" height="44"><path fill="#b1c9df" d="M2 14L20 3L38 14L33 32L23 41L25 25L34 16L20 21L6 16L15 25L17 41L7 32Z"/></svg>Рыцарь Разлома <b>5</b></div>
+<div class="label" id="tactics">В руке</div>
+<div class="tactic"><svg width="44" height="47"><path fill="#94ffd0" d="M23 1Q7 17 23 30Q37 17 23 1M2 18Q2 36 21 41Q19 27 2 18M43 18Q43 36 24 41Q26 27 43 18"/></svg>Лечение<b>1</b></div>
+<div class="tactic" style="background:linear-gradient(100deg,#294675,#132c44);border-color:#9bcfff"><svg width="44" height="47"><path fill="#b9dfff" d="M2 21L41 6L23 43L24 25ZM0 36L19 26L11 37ZM10 45L21 33L17 43Z"/></svg>Рывок<b>1</b></div>
+<div class="scroll"><svg width="37" height="41"><path fill="none" stroke="#ffdfae" stroke-width="2.5" d="M6 9Q7 1 11 8V30H33Q33 40 28 37H7Q0 37 5 30H11M10 6H28V30M19 11V25M14 18H24"/></svg>Свиток воскрешения ×1</div></aside>
+<aside id="plan"><div class="label">Твои приказы</div><h2 id="who"></h2>
+<div class="step"><i>1</i>Ход · 2 шага<b>−1</b></div><div class="step"><i>2</i><span id="action"></span><b>−1</b></div>
+<div id="reserve"></div><div id="mana">Осталось маны <strong>2 <em>/ 4</em></strong></div><div id="ready">Готов</div></aside>
+</main>
+<script>
+const $=q=>document.querySelector(q), main=$('main')
+function fit(){main.style.transform='scale('+Math.min(innerWidth/1856,innerHeight/1024)+')'}
+onresize=fit;fit()
+let flank=location.search.includes('left'),grid=location.search.includes('grid')
+const terrain=['....B....','F.......','...W.F...','F....W..','~=~~*~~=~','..W....F','...F.W...','.......F','....B....']
+function xy(id){let row=id.charCodeAt(0)-65, k=+id[1]-5+(row%2)*.5;return [768+k*(k<0?140:130),512+(4-row)*96]}
+function ring(id){let [x,y]=xy(id),l=x<=768?70:65,r=x<768?70:65;return [[x,y-64],[x+r,y-32],[x+r,y+32],[x,y+64],[x-l,y+32],[x-l,y-32]].map(a=>a.join(',')).join(' ')}
+function piece(n,x,y,size){return '<svg x="'+(x-size/2)+'" y="'+(y-size/2)+'" width="'+size+'" height="'+size+'" viewBox="'+(512*(n%3))+' '+(512*Math.floor(n/3))+' 512 512" style="overflow:hidden"><image href="pieces.png" width="1536" height="1024"/></svg>'}
+function paint(){
+let h='<defs><radialGradient id="aura"><stop stop-color="#98fbff"/><stop offset="1" stop-color="#00baff" stop-opacity="0"/></radialGradient><filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="3" dy="4" stdDeviation="3" flood-color="#111728" flood-opacity=".82"/></filter></defs>'
+let route=flank?['C3','D2','E2','F2']:['C5','D5','E5']
+for(let [row,col] of terrain.entries())for(let j=0;j<col.length;j++){
+ let id=String.fromCharCode(65+row)+(j+1), [x,y]=xy(id),block='FW~B'.includes(col[j])
+ if(grid)h+='<polygon points="'+ring(id)+'" fill="'+(block?'#120d1c63':'none')+'" stroke="#fffeda98" stroke-width="1.5"/>'
+ if(grid&&block)h+='<path d="M'+(x-7)+' '+(y-7)+'l14 14m0 -14l-14 14" stroke="#290f17" stroke-width="6"/><path d="M'+(x-7)+' '+(y-7)+'l14 14m0 -14l-14 14" stroke="#ffdbbc" stroke-width="3"/>'
+}
+for(let id of route)h+='<polygon points="'+ring(id)+'" fill="#6ef4ec2a" stroke="#fffcdc" stroke-width="2.4"/>'
+let pts=route.map(xy)
+for(let [color,w] of [['#123743',11],['#abfff2',5]])h+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linejoin="round"/>'
+let [mx,my]=pts[1]
+h+='<circle cx="'+mx+'" cy="'+my+'" r="8" fill="#fffeca" stroke="#073c48" stroke-width="4"/>'
+for(let k=1;k<pts.length;k++){let [a,b]=pts[k-1],[x,y]=pts[k];h+='<path transform="translate('+((a+x)/2)+' '+((b+y)/2)+') rotate('+(Math.atan2(y-b,x-a)*180/Math.PI+90)+')" d="M-11 7L0 -9L11 7" fill="none" stroke="#123743" stroke-width="8"/><path transform="translate('+((a+x)/2)+' '+((b+y)/2)+') rotate('+(Math.atan2(y-b,x-a)*180/Math.PI+90)+')" d="M-11 7L0 -9L11 7" fill="none" stroke="#bffff1" stroke-width="4"/>'}
+h+='<circle cx="768" cy="505" r="77" fill="url(#aura)"/><ellipse cx="768" cy="536" rx="33" ry="9" fill="#03435e9c" stroke="#84ffff" stroke-width="2"/><g filter="url(#shadow)">'+piece(5,768,490,98)+'</g>'
+for(let [i,id,hp] of [[0,'C5',60],[1,'C3',50],[2,'B6',50],[3,'F6',60],[4,'G3',50]]){
+ let [x,y]=xy(id),color=i<3?'#5fbaff':'#ff5944'
+ h+='<g transform="translate('+x+' '+y+')"><ellipse cy="20" rx="43" ry="15" fill="#1115268c" stroke="'+color+'" stroke-width="4"/><g filter="url(#shadow)">'+piece(i,0,-18,107)+'</g><path fill="#0c1b29" d="M-32 31H32L26 53H-26Z"/><path d="M-30 32H30" stroke="'+color+'" stroke-width="4"/><text y="50" text-anchor="middle" fill="white" font-size="16" font-weight="700">'+hp+'</text></g>'
+}
+for(let [x,y,c] of [[768,180,'#ff654f'],[768,969,'#57b4ff']]){
+ h+='<g transform="translate('+x+' '+y+')"><path d="M-56 -12H56L44 14H-44Z" fill="#11212b"/><path d="M-55 -12H55" stroke="'+c+'" stroke-width="5"/><text text-anchor="middle" fill="white" y="8" font-size="19" font-weight="700">120</text></g>'
+}
+for(let [n,x,y] of flank?[[1,...pts[2]],[2,...pts[3]]]:[[1,718,531],[2,818,531]]){
+ h+='<circle cx="'+x+'" cy="'+y+'" r="18" stroke="#163943" stroke-width="3" fill="#fff5c9"/><text x="'+x+'" y="'+(y+7)+'" text-anchor="middle" fill="#122636" font-size="21" font-weight="700">'+n+'</text>'
+}
+$('#scene').innerHTML=h
+$('#who').textContent=flank?'Лучница':'Копейщик'
+$('#action').textContent=flank?'Ход · 1 шаг':'Добыча'
+$('#reserve').textContent=flank?'Выход за левый мост':'При успехе +2 в новом раунде'
+$('#switch span').textContent=flank?'Показать центр':'Показать фланг'
+$('#grid span').textContent=grid?'Скрыть сетку':'Вся сетка'
+}
+$('#switch').onclick=()=>{flank=!flank;paint()}
+$('#grid').onclick=()=>{grid=!grid;paint()}
+$('#bare').onclick=$('#hide').onclick=()=>main.classList.toggle('clean')
+paint()
+</script></html>
