@@ -29,6 +29,7 @@ flowchart LR
 ```
 
 - [Правила дуэли](docs/battle.md)
+- [Первая проверка боевой логики без интерфейса](docs/duel-checks.md)
 - [Пять бойцов](docs/cards.md)
 - [Решения и отложенные механики](docs/decisions.md)
 - [Экономика после первого теста](docs/economy.md)
